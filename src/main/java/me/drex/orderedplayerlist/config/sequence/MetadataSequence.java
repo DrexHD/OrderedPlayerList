@@ -1,7 +1,7 @@
 package me.drex.orderedplayerlist.config.sequence;
 
 import me.drex.orderedplayerlist.config.sequence.util.ComparisonMode;
-import me.lucko.fabric.api.permissions.v0.Options;
+import net.fabricmc.fabric.api.permission.v1.PermissionNode;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
@@ -9,20 +9,16 @@ import org.jetbrains.annotations.NotNull;
 public class MetadataSequence extends AbstractSequence {
 
     public static final Identifier ID = Identifier.withDefaultNamespace("metadata");
-    private final String key;
+    private final Identifier key;
 
-    public MetadataSequence(@NotNull String key, boolean reversed, ComparisonMode<?> mode) {
+    public MetadataSequence(@NotNull Identifier key, boolean reversed, ComparisonMode<?> mode) {
         super(reversed, mode);
         this.key = key;
     }
 
-    public String key() {
-        return key;
-    }
-
-
     @Override
     protected String getStringRepresentation(ServerPlayer player) {
-        return Options.get(player, key, "");
+        PermissionNode<String> node = PermissionNode.ofString(key);
+        return player.checkPermission(node, "");
     }
 }

@@ -4,17 +4,19 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import me.drex.orderedplayerlist.config.ConfigManager;
-import me.lucko.fabric.api.permissions.v0.Permissions;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.permissions.PermissionLevel;
 
 public class OrderedPlayerListCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
-                Commands.literal("ordered-playerlist").requires(src -> Permissions.check(src, "orderedplayerlist.main", 2)).then(
-                        Commands.literal("reload").requires(src -> Permissions.check(src, "orderedplayerlist.reload", 2)).executes(OrderedPlayerListCommand::reload)
+                Commands.literal("ordered-playerlist").requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("orderedplayerlist", "main"), PermissionLevel.GAMEMASTERS)).then(
+                        Commands.literal("reload").requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("orderedplayerlist", "reload"), PermissionLevel.GAMEMASTERS)).executes(OrderedPlayerListCommand::reload)
                 )
         );
     }
